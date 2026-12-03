@@ -2,6 +2,8 @@
 
 ## 2026-12-03
 
+- Teclado validado no Edge em 320, 390 e 1280 px com contas fictícias.
+
 - Adicionados link de salto, foco na navegação e acesso por teclado ao histórico de conversas para a IF-11.
 
 - Revalidada a refatoração em PostgreSQL isolado. Os 15 testes e o build passaram.

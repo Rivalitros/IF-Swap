@@ -1,6 +1,6 @@
 # Estado da implementação
 
-IF-11 · PARCIAL. Navegação e histórico receberam ajustes de teclado. A validação no navegador e com participantes continua pendente.
+IF-11 · PARCIAL. Navegação e histórico receberam ajustes de teclado. O teclado foi validado no Edge em três larguras. Leitor de tela e sessões com participantes continuam pendentes.
 
 Revalidação automatizada em 2026-12-03 · 15 testes aprovados, build concluído e zero alertas no audit online.
 

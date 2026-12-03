@@ -1,5 +1,7 @@
 # Handoff
 
+IF-11 · Validação automatizada de teclado no Edge aprovada em três larguras. Permanecem pendentes leitor de tela e sessões de uso escolar.
+
 IF-11 em andamento. Ajustes iniciais, 15 testes e build concluídos. Roteiro de navegador, leitor de tela e uso escolar em [Testes](../testes.md#if-11--acessibilidade-e-uso-escolar).
 
 Revalidação do commit `92d3669` concluída com 15 testes aprovados. Resultados em [Testes](../testes.md#revalidação-do-commit-92d3669).
