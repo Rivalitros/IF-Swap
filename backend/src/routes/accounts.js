@@ -3,6 +3,7 @@ import { z } from 'zod';
 import { first } from '../db.js';
 import { AppError, text } from '../http.js';
 import { currentProfile } from '../repositories/users.js';
+import { createAuthBudget } from '../services/authBudget.js';
 import { hashPassword, verifyPassword } from '../services/passwords.js';
 import { endSession, requireSession, startSession } from '../services/sessions.js';
 
@@ -20,12 +21,14 @@ const registration = credentials.extend({
 
 export function accountRoutes(db, onLogout) {
   const router = Router();
+  const withAuthBudget = createAuthBudget();
 
   router.post('/register', async (req, res) => {
     const data = registration.parse(req.body);
     const user = await first(db, `INSERT INTO users (name, email, password_hash, department, affiliation)
       VALUES ($1, $2, $3, $4, $5) ON CONFLICT (email) DO NOTHING RETURNING id`,
-    [data.name, data.email, await hashPassword(data.password), data.department, data.affiliation]);
+    [data.name, data.email, await withAuthBudget(req.ip, data.email, () => hashPassword(data.password)),
+      data.department, data.affiliation]);
     if (!user) throw new AppError(409, 'Já existe uma conta com este e-mail.');
     await startSession(db, res, user.id);
     res.status(201).json(await currentProfile(db, user.id));
@@ -33,8 +36,11 @@ export function accountRoutes(db, onLogout) {
 
   router.post('/login', async (req, res) => {
     const { email, password } = credentials.parse(req.body);
-    const user = await first(db, 'SELECT id, password_hash FROM users WHERE email = $1', [email]);
-    if (!await verifyPassword(password, user?.password_hash)) throw new AppError(401, 'E-mail ou senha incorretos.');
+    const user = await withAuthBudget(req.ip, email, async () => {
+      const account = await first(db, 'SELECT id, password_hash FROM users WHERE email = $1', [email]);
+      return await verifyPassword(password, account?.password_hash) ? account : null;
+    });
+    if (!user) throw new AppError(401, 'E-mail ou senha incorretos.');
     await startSession(db, res, user.id);
     res.json(await currentProfile(db, user.id));
   });

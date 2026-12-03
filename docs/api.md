@@ -20,6 +20,8 @@ O React acessa o mesmo origin do navegador pelo proxy Vite. Os recursos usam JSO
 
 Erros HTTP usam `{ "error": "Mensagem legível." }`. Códigos usados incluem 400 (validação), 401 (sessão ausente ou inválida), 403 (origem ou ação proibida), 404 (recurso indisponível), 409 (conflito), 413 (limite do corpo), 500 (falha inesperada) e 503 (PostgreSQL indisponível).
 
+Cadastro e login retornam 429 quando a origem ou a conta excede o limite de tentativas ou a capacidade de autenticação da instância está ocupada. A janela de tentativas é de um minuto. O limite de origem usa o endereço observado pelo Express. Em instalações com proxy, vários dispositivos podem compartilhar esse limite.
+
 ## Sugestões e perfis
 
 | Método e caminho | Entrada e retorno |

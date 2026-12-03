@@ -1,5 +1,7 @@
 # Próximos passos
 
+- [x] Limitar o custo da autenticação e documentar o retorno HTTP 429.
+
 - [x] Separar recargas de agenda e conversas por evento.
 
 - [x] Recuperar lacunas de mais de 50 mensagens após reconexão.

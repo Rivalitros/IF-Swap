@@ -1,5 +1,7 @@
 # Estado da implementação
 
+Autenticação · TESTADO. Limites por IP e conta, expiração, capacidade de memória e liberação após falha.
+
 Invalidação em tempo real usa contadores independentes e revalida ambos na reconexão.
 
 Chat · TESTADO na lógica de paginação. A validação de reconexão em navegador continua pendente.

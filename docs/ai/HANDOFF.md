@@ -1,5 +1,7 @@
 # Handoff
 
+Cadastro e login limitam tentativas e derivações concorrentes por instância. Treze testes aprovados.
+
 Agenda e conversas revalidam seus recursos por eventos próprios. Onze testes e build aprovados.
 
 Chat recompõe o intervalo da reconexão pelo cursor existente. Testes unitários cobrem o cursor inicial e a recuperação de mais de duas páginas.

@@ -1,5 +1,7 @@
 # Changelog
 
+- Incluídos limites de autenticação por origem, conta e concorrência.
+
 - Separadas as invalidações de agenda e conversas no provedor Socket.IO.
 
 - Recuperado o intervalo do chat após reconexão, preservando o cursor de navegação manual.
