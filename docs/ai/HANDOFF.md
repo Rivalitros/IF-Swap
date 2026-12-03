@@ -1,5 +1,7 @@
 # Handoff
 
+Chat recompõe o intervalo da reconexão pelo cursor existente. Testes unitários cobrem o cursor inicial e a recuperação de mais de duas páginas.
+
 Agenda, sessão e atualização de recibos simplificadas. Nove testes e build aprovados.
 
 A resolução de `ws` foi consolidada em 8.23.0. O audit online retornou zero alertas e sete integrações passaram em PostgreSQL descartável.

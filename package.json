@@ -9,7 +9,7 @@
     "setup": "npm run setup -w backend",
     "seed": "npm run seed -w backend",
     "build": "npm run build -w frontend",
-    "test": "npm test -w backend",
+    "test": "npm test -w backend && npm test -w frontend",
     "test:integration": "npm run test:integration -w backend && npm run test:integration -w frontend"
   },
   "overrides": { "engine.io-client": { "ws": "8.23.0" } },

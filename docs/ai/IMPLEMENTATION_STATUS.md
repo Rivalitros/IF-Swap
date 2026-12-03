@@ -1,5 +1,7 @@
 # Estado da implementação
 
+Chat · TESTADO na lógica de paginação. A validação de reconexão em navegador continua pendente.
+
 Agenda mantém a ordem de bloqueios e lê somente os dados usados na autorização. Recibos atualizam mensagens conhecidas por ID.
 
 Dependências · TESTADO. A árvore instalada resolve uma única versão de `ws` e a integração do proxy passou.

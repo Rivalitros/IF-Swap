@@ -1,5 +1,7 @@
 # Próximos passos
 
+- [x] Recuperar lacunas de mais de 50 mensagens após reconexão.
+
 - [x] Simplificar projeção da agenda, sessão e renderização de datas e recibos.
 
 - [x] Corrigir a resolução de `ws` no cliente Socket.IO.

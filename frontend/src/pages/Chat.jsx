@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useParams } from 'react-router-dom';
 import { Check, CheckCheck, MessageCircle, Send } from 'lucide-react';
 import { api } from '../api.js';
+import { recoverHistory } from '../chatHistory.js';
 import { Avatar, dateTime, Field, Feedback, useAction, useResource } from '../components.jsx';
 import { request, useLive } from '../realtime.jsx';
 
@@ -31,6 +32,7 @@ function Thread({ matchId, peer, userId }) {
   const [visible, setVisible] = useState(!document.hidden);
   const history = useAction();
   const send = useAction();
+  const latestHistoryId = useRef(null);
   const pending = useRef(null);
   const acknowledged = useRef(new Set());
   const typingTimer = useRef();
@@ -83,10 +85,15 @@ function Thread({ matchId, peer, userId }) {
           if (controller.signal.aborted) return;
           setOnline(joined.online);
         }
-        const data = await api(`/matches/${matchId}/messages`, { signal: controller.signal });
+        const knownId = latestHistoryId.current;
+        const data = await recoverHistory(
+          before => api(`/matches/${matchId}/messages${before ? `?before=${before}` : ''}`, { signal: controller.signal }),
+          knownId,
+        );
         if (controller.signal.aborted) return;
         setMessages(current => mergeMessages(current, data.messages));
-        setBefore(data.next);
+        latestHistoryId.current = data.latestId ?? knownId ?? 0;
+        if (knownId === null) setBefore(data.next);
         setReady(true);
       } catch (failure) {
         if (!controller.signal.aborted) setError(failure.message);

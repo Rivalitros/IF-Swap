@@ -1,5 +1,7 @@
 # Changelog
 
+- Recuperado o intervalo do chat após reconexão, preservando o cursor de navegação manual.
+
 - Reduzido o trabalho na autorização da agenda e na atualização de recibos. Reutilizado o formatador de datas.
 
 ## 2026-12-03
