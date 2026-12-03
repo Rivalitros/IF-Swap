@@ -1,5 +1,8 @@
 # Próximos passos
 
+- [x] Corrigir a resolução de `ws` no cliente Socket.IO.
+- [ ] Retirar o override quando a cadeia upstream resolver a versão corrigida.
+
 - [x] Publicar o [passo a passo de instalação e execução no Windows](../como-rodar-localmente.md).
 - [x] **IF-04 · Alta · Revisar originais.** Fonte `README/`. Critério de leitura dos sete documentos e de inspeção visual do Figma. Resultado em `docs/revisao-academica.md`.
 - [x] **IF-05 · Alta · Finalizar chat.** Socket.IO, REST e React. Testes de autorização, reinício, deduplicação, presença, entrega e leitura.

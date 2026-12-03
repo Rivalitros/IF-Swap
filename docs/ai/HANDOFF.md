@@ -1,5 +1,7 @@
 # Handoff
 
+A resolução de `ws` foi consolidada em 8.23.0. O audit online retornou zero alertas e sete integrações passaram em PostgreSQL descartável.
+
 O IF Swap é a plataforma acadêmica de troca de habilidades do IFSP Campus Barretos. A fase 1 roda localmente com React/Vite, Node.js/Express, Socket.IO e PostgreSQL. A [revisão acadêmica](../revisao-academica.md) registra a leitura dos sete originais, a comparação visual de 13 páginas e as adaptações. O TXT do modelo está no Git. Os originais com dados identificáveis ficam na pasta `README/` local, íntegros.
 
 **Checkpoint de partida desta retomada** · `af22dd3` em `main`, confirmado em `origin/main`. O histórico inclui a entrega da fase local em `3a4bb43`, a preservação do modelo lógico em `313ccf0` e o guia do Windows em `af22dd3`. Confirme o checkpoint mais recente com `git log -1 --oneline` e `git ls-remote origin refs/heads/main`. O remoto é `Rivalitros/IF-Swap`.

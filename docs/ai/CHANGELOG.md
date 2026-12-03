@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-03
+
+- Consolidado `ws` em 8.23.0. Audit online sem alertas e sete integrações aprovadas.
+
 ## 2026-11-26
 
 - Registrado na apresentação do README que o grupo desenvolveu o IF Swap com o auxílio de agentes de IA.

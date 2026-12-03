@@ -12,5 +12,6 @@
     "test": "npm test -w backend",
     "test:integration": "npm run test:integration -w backend && npm run test:integration -w frontend"
   },
+  "overrides": { "engine.io-client": { "ws": "8.23.0" } },
   "devDependencies": { "concurrently": "^9.2.0" }
 }
