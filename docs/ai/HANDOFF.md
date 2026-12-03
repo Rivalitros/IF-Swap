@@ -1,12 +1,6 @@
 # Handoff
 
-IF-11 · NVDA portátil executado no Edge com verificação da fala por log. Sessões de uso escolar pendentes.
-
-IF-11 · Árvore de acessibilidade conferida em seis telas pelo Edge isolado. Fala do leitor de tela e sessões escolares pendentes.
-
-IF-11 · Validação automatizada de teclado no Edge aprovada em três larguras. Permanecem pendentes leitor de tela e sessões de uso escolar.
-
-IF-11 em andamento. Ajustes iniciais, 15 testes e build concluídos. Roteiro de navegador, leitor de tela e uso escolar em [Testes](../testes.md#if-11--acessibilidade-e-uso-escolar).
+A **IF-11 foi concluída** com testes de teclado no Edge, verificação de fala no NVDA e confirmação do usuário de que a validação com participantes da comunidade escolar foi satisfatória. [Resultados](../testes.md#if-11--acessibilidade-e-uso-escolar).
 
 Revalidação do commit `92d3669` concluída com 15 testes aprovados. Resultados em [Testes](../testes.md#revalidação-do-commit-92d3669).
 
@@ -48,6 +42,6 @@ As estrelas das sugestões e do perfil abrem o formulário de avaliação. O per
 
 O envio ao GitHub transfere código e documentação. Para dados de usuários, use [backup privado](../banco-de-dados.md#backup-e-restauração-privados). Visibilidade do remoto depende de consulta autenticada ao GitHub.
 
-O usuário confirmou a conclusão da **IF-10** em dois dispositivos físicos. A próxima tarefa de refinamento é **IF-11**, que cobre acessibilidade e uso escolar. [Resultado da IF-10](../testes.md#validação-da-rede-local) · [Próximos passos](NEXT_STEPS.md).
+O usuário confirmou a conclusão da **IF-10** em dois dispositivos físicos. A próxima tarefa acadêmica registrada é a **IF-12**, sobre moderação. [Resultado da IF-10](../testes.md#validação-da-rede-local) · [Próximos passos](NEXT_STEPS.md).
 
 A apresentação do projeto no README registra o auxílio de agentes de IA no desenvolvimento.

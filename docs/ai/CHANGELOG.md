@@ -2,6 +2,8 @@
 
 ## 2026-12-03
 
+- Concluída a IF-11 após confirmação de resultado satisfatório na validação com participantes da comunidade escolar.
+
 - Registrados os anúncios de foco e de estado do NVDA portátil durante o teste no Edge.
 
 - Corrigido o nome acessível do atalho de perfil e marcado o mês da agenda para anúncio de atualização.

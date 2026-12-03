@@ -51,7 +51,7 @@ A inspeção da árvore de acessibilidade no Edge invisível cobriu login, suges
 
 O teste com leitor real usou NVDA 2026.3.1 portátil, em português do Brasil, e um perfil separado do Edge. O sintetizador silencioso preservou o áudio do computador e o log confirmou a sequência de fala produzida pelo NVDA. Foram anunciados os campos e o botão de senha, o link de salto e a região principal, a busca, a região do histórico e a composição, o botão de mês e o novo mês, os estados das opções de estrelas e o botão de respostas recolhido. Ao focar o histórico, o NVDA leu as mensagens carregadas em sequência. A troca de mês gerou duas entradas de fala nesta execução. São observações para avaliar em sessões de uso. A execução verificou anúncios de foco e estado, com navegação acionada pelo navegador de teste. A janela e o processo do leitor foram encerrados ao final.
 
-Para fechar esta etapa, use contas fictícias e registre navegador, largura, resultado e passos de reprodução. Teste em 320, 390 e 1280 px. Comece com Tab, ative o link de salto com Enter e confira o foco. Percorra login, busca, navegação, histórico com setas, calendário, avaliação e mural. Repita com leitor de tela, conferindo nomes, regiões e avisos. Nas sessões de uso com a comunidade escolar, observe se os participantes conseguem encontrar uma habilidade, iniciar uma conversa e combinar um encontro. Registre dificuldades sem incluir dados identificáveis.
+**Validação com participantes.** O usuário confirmou que a validação com participantes da comunidade escolar foi satisfatória. A IF-11 foi concluída com essa confirmação e os testes de acessibilidade acima.
 
 ## Validação da rede local
 
@@ -77,4 +77,4 @@ Para fechar esta etapa, use contas fictícias e registre navegador, largura, res
 - O PostgreSQL de validação foi interrompido e retomado. O mesmo servidor Express respondeu 503 com a mensagem de banco indisponível e depois 200 em `/api/health`.
 - Validação no Edge em 1440×900 e 390×844, com inspeção das telas comparadas aos PDFs. Fluxos executados de login, cadastro, onboarding e matching.
 - Duas sessões no mesmo computador trocaram mensagem com aviso e confirmação de leitura, criaram e aceitaram proposta e utilizaram o mural. A avaliação foi enviada na agenda em largura móvel e seu comentário apareceu no perfil. O teste de avaliação mútua foi feito na API.
-- A pesquisa de uso com a comunidade faz parte da IF-11. [Próximos passos](ai/NEXT_STEPS.md).
+- A validação de uso com a comunidade escolar foi satisfatória, conforme confirmação do usuário. [Resultados da IF-11](#if-11--acessibilidade-e-uso-escolar).
