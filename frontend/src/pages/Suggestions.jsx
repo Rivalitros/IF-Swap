@@ -53,8 +53,8 @@ export function Suggestions() {
 
 function ProfileReview({ person, refreshProfile }) {
   const heading = useRef(null);
-  const { version } = useLive();
-  const agenda = useResource('/agenda', version);
+  const { agendaVersion } = useLive();
+  const agenda = useResource('/agenda', agendaVersion);
   const [sentIds, setSentIds] = useState([]);
   const available = agenda.data?.filter(item =>
     item.peer.id === person.id && canReview(item) && !sentIds.includes(item.id));

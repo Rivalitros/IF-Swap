@@ -191,11 +191,11 @@ function uuid() {
 
 export function Chat({ user }) {
   const { id } = useParams();
-  const { version, messageEvent, dismissMessage } = useLive();
+  const { conversationVersion, messageEvent, dismissMessage } = useLive();
   useEffect(() => {
     if (messageEvent?.match_id === Number(id) && !document.hidden) dismissMessage();
   }, [id, messageEvent, dismissMessage]);
-  const list = useResource('/matches', version);
+  const list = useResource('/matches', conversationVersion);
   const active = useResource(id ? `/matches/${id}` : null);
   return <>
     <header className="page-heading"><h1>Conversas</h1><p>Combine suas trocas com a comunidade.</p></header>

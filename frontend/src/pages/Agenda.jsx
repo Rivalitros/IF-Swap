@@ -120,13 +120,13 @@ function AppointmentReview({ item, refresh }) {
 }
 
 export function Agenda({ user }) {
-  const { version } = useLive();
+  const { agendaVersion, conversationVersion } = useLive();
   const [params, setParams] = useSearchParams();
   const matchId = params.get('match');
   const [open, setOpen] = useState(false);
   const [day, setDay] = useState('');
-  const items = useResource('/agenda', version);
-  const matches = useResource('/matches', version);
+  const items = useResource('/agenda', agendaVersion);
+  const matches = useResource('/matches', conversationVersion);
   const creating = open || Boolean(matchId);
   const current = items.data?.filter(item => !day || dayKey(item.starts_at) === day);
   function close() { setOpen(false); setParams({}); }

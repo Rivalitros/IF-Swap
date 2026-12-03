@@ -18,12 +18,17 @@ export function request(socket, event, payload) {
 export function LiveProvider({ userId, children, onExpired }) {
   const [socket] = useState(() => io({ autoConnect: false }));
   const [connected, setConnected] = useState(false);
-  const [version, setVersion] = useState(0);
+  const [conversationVersion, setConversationVersion] = useState(0);
+  const [agendaVersion, setAgendaVersion] = useState(0);
   const [scheduleEvent, setScheduleEvent] = useState(null);
   const [messageEvent, setMessageEvent] = useState(null);
 
   useEffect(() => {
-    const connect = () => { setConnected(true); setVersion(value => value + 1); };
+    const connect = () => {
+      setConnected(true);
+      setConversationVersion(value => value + 1);
+      setAgendaVersion(value => value + 1);
+    };
     const disconnect = () => setConnected(false);
     const onError = error => {
       if (error.data?.status === 401) onExpired();
@@ -33,7 +38,7 @@ export function LiveProvider({ userId, children, onExpired }) {
     };
     let retryTimer;
     const onMessage = message => {
-      setVersion(value => value + 1);
+      setConversationVersion(value => value + 1);
       if (message.sender_id !== userId) {
         setMessageEvent(message);
         request(socket, 'chat:delivered', { matchId: message.match_id, ids: [message.id] }).catch(() => {});
@@ -41,9 +46,9 @@ export function LiveProvider({ userId, children, onExpired }) {
     };
     const onSchedule = event => {
       setScheduleEvent(event);
-      setVersion(value => value + 1);
+      setAgendaVersion(value => value + 1);
     };
-    const onReceipt = () => setVersion(value => value + 1);
+    const onReceipt = () => setConversationVersion(value => value + 1);
     socket.on('connect', connect).on('disconnect', disconnect).on('connect_error', onError).on('auth:expired', onExpired);
     socket.on('chat:message', onMessage).on('chat:receipt', onReceipt).on('agenda:update', onSchedule);
     socket.connect();
@@ -55,8 +60,8 @@ export function LiveProvider({ userId, children, onExpired }) {
     };
   }, [socket, userId, onExpired]);
 
-  const value = useMemo(() => ({ socket, connected, version, scheduleEvent, messageEvent,
+  const value = useMemo(() => ({ socket, connected, conversationVersion, agendaVersion, scheduleEvent, messageEvent,
     dismissSchedule: () => setScheduleEvent(null), dismissMessage: () => setMessageEvent(null) }),
-  [socket, connected, version, scheduleEvent, messageEvent]);
+  [socket, connected, conversationVersion, agendaVersion, scheduleEvent, messageEvent]);
   return <LiveContext.Provider value={value}>{children}</LiveContext.Provider>;
 }

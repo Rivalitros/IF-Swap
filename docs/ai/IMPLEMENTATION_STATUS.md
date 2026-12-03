@@ -1,5 +1,7 @@
 # Estado da implementação
 
+Invalidação em tempo real usa contadores independentes e revalida ambos na reconexão.
+
 Chat · TESTADO na lógica de paginação. A validação de reconexão em navegador continua pendente.
 
 Agenda mantém a ordem de bloqueios e lê somente os dados usados na autorização. Recibos atualizam mensagens conhecidas por ID.
