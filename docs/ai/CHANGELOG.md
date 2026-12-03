@@ -2,6 +2,8 @@
 
 ## 2026-12-03
 
+- Adicionados link de salto, foco na navegação e acesso por teclado ao histórico de conversas para a IF-11.
+
 - Revalidada a refatoração em PostgreSQL isolado. Os 15 testes e o build passaram.
 
 - Simplificados a consulta de elegibilidade, o contador de respostas e a validação de IDs.

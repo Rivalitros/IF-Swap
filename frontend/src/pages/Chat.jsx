@@ -143,7 +143,7 @@ function Thread({ matchId, peer, userId }) {
     <div className="message-list" ref={scroll} onScroll={event => {
       const node = event.currentTarget;
       stickToEnd.current = node.scrollHeight - node.scrollTop - node.clientHeight < 70;
-    }} aria-label="Histórico de mensagens">
+    }} tabIndex={0} role="region" aria-label="Histórico de mensagens">
       {before && <button className="secondary" disabled={history.busy} onClick={() => history.run(async () => {
         stickToEnd.current = false;
         const older = await api(`/matches/${matchId}/messages?before=${before}`);

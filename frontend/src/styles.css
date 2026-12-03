@@ -29,6 +29,10 @@ button,input,textarea,select { font: inherit; }
 button,.button { cursor: pointer; padding: .7rem 1rem; border: 1px solid transparent; border-radius: 10px; font-weight: 700; font-size: .875rem; min-height: 42px; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: .55rem; }
 button:disabled { cursor: default; background: var(--disabled); color: var(--muted); border-color: var(--border); }
 :focus-visible { outline: 3px solid var(--green-2); outline-offset: 3px; }
+.skip-link { position: fixed; inset: .75rem auto auto .75rem; z-index: 10; transform: translateY(-200%); padding: .65rem 1rem; border-radius: 10px; color: var(--green); background: var(--white); }
+.skip-link:focus { transform: none; }
+.search button { order: -1; }
+@media (max-width: 850px) { html { scroll-padding-bottom: calc(5rem + env(safe-area-inset-bottom)); } }
 .primary { background: var(--green); color: white; }
 .primary:hover:enabled, a.primary:hover { background: var(--green-2); }
 .secondary { background: white; color: var(--green); border-color: var(--border); }

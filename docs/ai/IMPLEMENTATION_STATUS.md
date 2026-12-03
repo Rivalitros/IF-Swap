@@ -1,5 +1,7 @@
 # Estado da implementação
 
+IF-11 · PARCIAL. Navegação e histórico receberam ajustes de teclado. A validação no navegador e com participantes continua pendente.
+
 Revalidação automatizada em 2026-12-03 · 15 testes aprovados, build concluído e zero alertas no audit online.
 
 Validação de IDs preserva números e texto decimal. A contagem no mural é derivada da resposta carregada.

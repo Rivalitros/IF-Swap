@@ -41,6 +41,12 @@ Em 3 de dezembro de 2026, os oito testes unitários e sete integrados passaram n
 - PostgreSQL instalado na porta 5432. Setup e registro das migrações 001 e 002 verificados em `if_swap`. Sete testes integrados aprovados no banco separado `if_swap_test`.
 - A regressão do proxy usou duas sessões na mesma máquina para verificar REST e Socket.IO via Vite.
 
+## IF-11 · Acessibilidade e uso escolar
+
+A revisão estática encontrou ausência de atalho para o conteúdo principal, perda de foco em transições e falta de um ponto de tabulação explícito para o histórico do chat. Foram adicionados um link de salto, foco no conteúdo após mudança de rota ou busca, uma região nomeada para o histórico e espaço de rolagem para a barra móvel. O build e os 15 testes automatizados passaram com PostgreSQL isolado. O Chrome estava disponível, mas a automação foi interrompida por conflito de entrada na janela antes de validar a interface.
+
+Para fechar esta etapa, use contas fictícias e registre navegador, largura, resultado e passos de reprodução. Teste em 320, 390 e 1280 px. Comece com Tab, ative o link de salto com Enter e confira o foco. Percorra login, busca, navegação, histórico com setas, calendário, avaliação e mural. Repita com leitor de tela, conferindo nomes, regiões e avisos. Nas sessões de uso com a comunidade escolar, observe se os participantes conseguem encontrar uma habilidade, iniciar uma conversa e combinar um encontro. Registre dificuldades sem incluir dados identificáveis.
+
 ## Validação da rede local
 
 - Em 24 de novembro de 2026, o usuário confirmou a conclusão da **IF-10** em dois dispositivos físicos. O roteiro cobre login de duas contas, chat em tempo real, reconexão, aceite de agenda e confirmação nos dois calendários, além do isolamento das portas diretas da API e do PostgreSQL. [Roteiro LAN](como-rodar-localmente.md#teste-em-dois-dispositivos).
