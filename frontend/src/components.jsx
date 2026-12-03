@@ -7,12 +7,15 @@ export function Brand() {
   return <span className="brand"><span className="brand-mark" aria-hidden="true" /><span>IF Swap</span></span>;
 }
 
+export function initialsFor(name) {
+  return name?.trim().split(/\s+/).slice(0, 2).map(word => word[0]).join('').toUpperCase() || '?';
+}
+
 export function Avatar({ person, size = '' }) {
   const [broken, setBroken] = useState(false);
   useEffect(() => setBroken(false), [person?.photo]);
-  const initials = person?.name?.trim().split(/\s+/).slice(0, 2).map(name => name[0]).join('').toUpperCase() || '?';
   return <span className={`avatar ${size}`}>
-    {person?.photo && !broken ? <img src={`/api/photos/${encodeURIComponent(person.photo)}`} alt="" onError={() => setBroken(true)} /> : initials}
+    {person?.photo && !broken ? <img src={`/api/photos/${encodeURIComponent(person.photo)}`} alt="" onError={() => setBroken(true)} /> : initialsFor(person?.name)}
   </span>;
 }
 

@@ -28,7 +28,7 @@ function Calendar({ items, selected, onDay }) {
   return <section className="card calendar" aria-label="Calendário de encontros">
     <header className="section-heading">
       <button className="icon-button" aria-label="Mês anterior" onClick={() => setMonth(new Date(year, index - 1, 1))}><ChevronLeft size={19} /></button>
-      <h2>{monthTitle.format(month)}</h2>
+      <h2 aria-live="polite" aria-atomic="true">{monthTitle.format(month)}</h2>
       <button className="icon-button" aria-label="Próximo mês" onClick={() => setMonth(new Date(year, index + 1, 1))}><ChevronRight size={19} /></button>
     </header>
     <div className="calendar-days">

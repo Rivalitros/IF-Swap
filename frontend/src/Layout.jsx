@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { Link, NavLink, Outlet, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { CalendarDays, LayoutGrid, Link2, MessageSquare, Search, UserRound, X } from 'lucide-react';
-import { Avatar, Brand, Feedback } from './components.jsx';
+import { Avatar, Brand, Feedback, initialsFor } from './components.jsx';
 import { useLive } from './realtime.jsx';
 
 const navigation = [
@@ -47,7 +47,7 @@ export function Layout({ user, error }) {
           <input type="search" name="q" defaultValue={query} maxLength={100} placeholder="Buscar habilidades ou pessoas" aria-label="Buscar habilidades ou pessoas" />
           <button className="icon-button" aria-label="Buscar"><Search size={20} aria-hidden="true" /></button>
         </form>
-        <Link className="account-shortcut" to="/perfil" aria-label="Meu perfil"><Avatar person={user} /></Link>
+        <Link className="account-shortcut" to="/perfil" aria-label={`${initialsFor(user.name)} · Meu perfil`}><Avatar person={user} /></Link>
       </header>
       <main className="workspace" id="conteudo-principal" ref={main} tabIndex={-1} aria-label="Conteúdo principal"><Feedback error={error} />
         {messageLink && pathname !== messageLink && <div className="agenda-notice" role="status">

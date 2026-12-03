@@ -1,5 +1,7 @@
 # Próximos passos
 
+- [x] Verificar a árvore de acessibilidade e corrigir divergências detectadas pelo axe-core.
+
 - [x] Reexecutar suíte, build, auditoria de dependências e verificações Git após a refatoração.
 
 - [x] Simplificar a elegibilidade de match, corrigir contagem do mural e limitar formatos de IDs.

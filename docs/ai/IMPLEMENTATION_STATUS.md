@@ -1,5 +1,7 @@
 # Estado da implementação
 
+IF-11 · Semântica revisada em 390 e 1280 px. A varredura automatizada após os ajustes não acusou violações nas regras executadas.
+
 IF-11 · PARCIAL. Navegação e histórico receberam ajustes de teclado. O teclado foi validado no Edge em três larguras. Leitor de tela e sessões com participantes continuam pendentes.
 
 Revalidação automatizada em 2026-12-03 · 15 testes aprovados, build concluído e zero alertas no audit online.

@@ -2,6 +2,8 @@
 
 ## 2026-12-03
 
+- Corrigido o nome acessível do atalho de perfil e marcado o mês da agenda para anúncio de atualização.
+
 - Teclado validado no Edge em 320, 390 e 1280 px com contas fictícias.
 
 - Adicionados link de salto, foco na navegação e acesso por teclado ao histórico de conversas para a IF-11.
