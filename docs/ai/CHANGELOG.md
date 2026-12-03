@@ -2,6 +2,8 @@
 
 ## 2026-12-03
 
+- Registrados os anúncios de foco e de estado do NVDA portátil durante o teste no Edge.
+
 - Corrigido o nome acessível do atalho de perfil e marcado o mês da agenda para anúncio de atualização.
 
 - Teclado validado no Edge em 320, 390 e 1280 px com contas fictícias.

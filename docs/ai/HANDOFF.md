@@ -1,5 +1,7 @@
 # Handoff
 
+IF-11 · NVDA portátil executado no Edge com verificação da fala por log. Sessões de uso escolar pendentes.
+
 IF-11 · Árvore de acessibilidade conferida em seis telas pelo Edge isolado. Fala do leitor de tela e sessões escolares pendentes.
 
 IF-11 · Validação automatizada de teclado no Edge aprovada em três larguras. Permanecem pendentes leitor de tela e sessões de uso escolar.
