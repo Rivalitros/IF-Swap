@@ -30,6 +30,10 @@ npm run build
 - `npm test` inclui oito testes unitários, com casos de cursor do chat, limites de autenticação, rollback e IDs decimais.
 - A atualização de 50 recibos numa lista de 10.000 mensagens levou mediana de 2,726 ms antes e 0,244 ms depois em Node 26.13.0. Microbenchmark com 30 aquecimentos e sete lotes de 50 operações por versão, com igualdade das saídas aferida. A medição exclui React, rede e banco.
 
+### Revalidação do commit `92d3669`
+
+Em 3 de dezembro de 2026, os oito testes unitários e sete integrados passaram novamente com PostgreSQL 19 isolado. O build Vite com `--configLoader runner`, a verificação de sintaxe JavaScript e a revisão de whitespace passaram. O `npm audit` online retornou zero vulnerabilidades. A execução não incluiu testes manuais em navegador.
+
 ## Retomada no Windows
 
 - Node.js 26.13.0 e npm 12.2.2. Instalação, dois testes unitários e build concluídos.

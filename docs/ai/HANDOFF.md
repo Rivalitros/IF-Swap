@@ -1,5 +1,7 @@
 # Handoff
 
+Revalidação do commit `92d3669` concluída com 15 testes aprovados. Resultados em [Testes](../testes.md#revalidação-do-commit-92d3669).
+
 Matching verifica elegibilidade com EXISTS. Mural usa a contagem observada e IDs têm validação explícita. Políticas de foto e transporte aguardam aprovação.
 
 Rollback malsucedido descarta a conexão. Em dúvida sobre o commit da foto, confirme a referência em `users.photo` antes de remover arquivos. Quatorze testes aprovados.

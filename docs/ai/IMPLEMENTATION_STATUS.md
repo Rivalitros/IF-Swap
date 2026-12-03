@@ -1,5 +1,7 @@
 # Estado da implementação
 
+Revalidação automatizada em 2026-12-03 · 15 testes aprovados, build concluído e zero alertas no audit online.
+
 Validação de IDs preserva números e texto decimal. A contagem no mural é derivada da resposta carregada.
 
 Transações · TESTADO para rollback malsucedido por simulação e upload normal na integração. Queda real durante COMMIT pendente.

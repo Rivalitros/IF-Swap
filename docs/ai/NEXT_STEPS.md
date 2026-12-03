@@ -1,5 +1,7 @@
 # Próximos passos
 
+- [x] Reexecutar suíte, build, auditoria de dependências e verificações Git após a refatoração.
+
 - [x] Simplificar a elegibilidade de match, corrigir contagem do mural e limitar formatos de IDs.
 - [ ] Medir consultas com volume representativo antes de considerar novos índices.
 - [ ] Aprovar política de fotos e HTTPS antes de alterar autorização ou transporte.

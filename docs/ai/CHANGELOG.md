@@ -2,6 +2,8 @@
 
 ## 2026-12-03
 
+- Revalidada a refatoração em PostgreSQL isolado. Os 15 testes e o build passaram.
+
 - Simplificados a consulta de elegibilidade, o contador de respostas e a validação de IDs.
 
 - Tratadas falhas de rollback e preservadas fotos cujo commit possa ter sido confirmado.
