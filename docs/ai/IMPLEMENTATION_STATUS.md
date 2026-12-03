@@ -1,5 +1,7 @@
 # Estado da implementação
 
+Agenda mantém a ordem de bloqueios e lê somente os dados usados na autorização. Recibos atualizam mensagens conhecidas por ID.
+
 Dependências · TESTADO. A árvore instalada resolve uma única versão de `ws` e a integração do proxy passou.
 
 A fase 1 está funcional em ambiente local. **TESTADO** indica execução real. Os resultados por camada e os limites estão em [testes](../testes.md).

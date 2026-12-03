@@ -6,7 +6,7 @@ import { dateTime, Feedback, Field, useAction, useResource } from '../components
 import { useLive } from '../realtime.jsx';
 import { canReview, ReviewForm } from '../ReviewForm.jsx';
 
-export const appointmentStates = {
+const appointmentStates = {
   pendente: 'Pendente', confirmado: 'Confirmado', em_andamento: 'Em andamento', concluido: 'Concluído', cancelado: 'Cancelado',
 };
 const monthTitle = new Intl.DateTimeFormat('pt-BR', { month: 'long', year: 'numeric' });

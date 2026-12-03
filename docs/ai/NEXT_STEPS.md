@@ -1,5 +1,7 @@
 # Próximos passos
 
+- [x] Simplificar projeção da agenda, sessão e renderização de datas e recibos.
+
 - [x] Corrigir a resolução de `ws` no cliente Socket.IO.
 - [ ] Retirar o override quando a cadeia upstream resolver a versão corrigida.
 

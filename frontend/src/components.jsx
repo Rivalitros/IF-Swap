@@ -58,7 +58,8 @@ export function useAction() {
 }
 
 export const affiliations = { aluno: 'Aluno', professor: 'Professor', funcionario: 'Funcionário' };
-export const dateTime = value => new Intl.DateTimeFormat('pt-BR', { dateStyle: 'short', timeStyle: 'short' }).format(new Date(value));
+const dateTimeFormat = new Intl.DateTimeFormat('pt-BR', { dateStyle: 'short', timeStyle: 'short' });
+export const dateTime = value => dateTimeFormat.format(new Date(value));
 export const calendarDate = value => value.split('-').reverse().join('/');
 
 export function AffiliationField({ value = 'aluno' }) {

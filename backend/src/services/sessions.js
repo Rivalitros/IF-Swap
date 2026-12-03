@@ -33,8 +33,7 @@ export async function startSession(db, res, userId) {
 
 export function requireSession(db) {
   return async (req, res, next) => {
-    req.sessionHash = sessionHash(req.headers.cookie);
-    req.userId = await sessionUser(db, req.sessionHash);
+    req.userId = await sessionUser(db, sessionHash(req.headers.cookie));
     next();
   };
 }

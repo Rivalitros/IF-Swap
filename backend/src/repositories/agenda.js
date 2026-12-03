@@ -14,7 +14,7 @@ export async function agenda(db, userId) {
   return rows;
 }
 
-export async function mutualInterest(db, a, b) {
+async function mutualInterest(db, a, b) {
   const result = await first(db, `SELECT count(DISTINCT own.kind)::int=2 AS mutual
     FROM user_skills own JOIN user_skills peer ON own.skill_id=peer.skill_id AND own.kind<>peer.kind
     JOIN users u1 ON own.user_id=u1.id JOIN users u2 ON peer.user_id=u2.id
@@ -77,7 +77,8 @@ export async function updateAppointment(db, userId, itemId, data) {
   return transaction(db, async client => {
     const {
       match_id: matchId, user_low: low, user_high: high,
-    } = await first(client, `${participantSql} WHERE a.id=$2 AND $1 IN (m.user_low,m.user_high)`, [userId, itemId]) || {};
+    } = await first(client, `SELECT a.match_id,m.user_low,m.user_high FROM appointments a
+      JOIN matches m ON m.id=a.match_id WHERE a.id=$2 AND $1 IN (m.user_low,m.user_high)`, [userId, itemId]) || {};
     if (!matchId) throw new AppError(404, 'Agendamento indisponível.');
     const ids = [low, high];
     await lockParticipants(client, ids);

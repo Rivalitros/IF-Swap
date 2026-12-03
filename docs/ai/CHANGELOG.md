@@ -1,5 +1,7 @@
 # Changelog
 
+- Reduzido o trabalho na autorização da agenda e na atualização de recibos. Reutilizado o formatador de datas.
+
 ## 2026-12-03
 
 - Consolidado `ws` em 8.23.0. Audit online sem alertas e sete integrações aprovadas.

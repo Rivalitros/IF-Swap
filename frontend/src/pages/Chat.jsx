@@ -55,7 +55,16 @@ function Thread({ matchId, peer, userId }) {
       if (message.match_id === matchId) setMessages(current => mergeMessages(current, [message]));
     };
     const receipt = data => {
-      if (data.matchId === matchId) setMessages(current => mergeMessages(current, data.messages.filter(item => current.some(message => message.id === item.id))));
+      if (data.matchId !== matchId) return;
+      const updates = new Map(data.messages.map(item => [item.id, item]));
+      setMessages(current => current.map(message => {
+        const update = updates.get(message.id);
+        return update ? {
+          ...message,
+          delivered_at: update.delivered_at || message.delivered_at,
+          read_at: update.read_at || message.read_at,
+        } : message;
+      }));
     };
     const presence = data => { if (data.userId === peer.id) setOnline(data.online); };
     const receiveTyping = data => {

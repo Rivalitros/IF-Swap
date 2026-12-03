@@ -1,5 +1,7 @@
 # Handoff
 
+Agenda, sessão e atualização de recibos simplificadas. Nove testes e build aprovados.
+
 A resolução de `ws` foi consolidada em 8.23.0. O audit online retornou zero alertas e sete integrações passaram em PostgreSQL descartável.
 
 O IF Swap é a plataforma acadêmica de troca de habilidades do IFSP Campus Barretos. A fase 1 roda localmente com React/Vite, Node.js/Express, Socket.IO e PostgreSQL. A [revisão acadêmica](../revisao-academica.md) registra a leitura dos sete originais, a comparação visual de 13 páginas e as adaptações. O TXT do modelo está no Git. Os originais com dados identificáveis ficam na pasta `README/` local, íntegros.
