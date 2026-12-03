@@ -24,6 +24,12 @@ npm run build
 | `integration/migrations.test.js` | Migração de habilidades demonstrativas preserva vínculos e deduplica associações. |
 | `frontend/test/proxy.test.js` | Vite encaminha login e sessão, conexão WebSocket com cabeçalho de origem, mensagem, reconexão com leitura do histórico e aceite da agenda. |
 
+## Refatoração após auditoria
+
+- O banco descartável PostgreSQL 19 em loopback executou sete cenários de integração. O banco de trabalho ficou fora da execução.
+- `npm test` inclui oito testes unitários, com casos de cursor do chat, limites de autenticação, rollback e IDs decimais.
+- A atualização de 50 recibos numa lista de 10.000 mensagens levou mediana de 2,726 ms antes e 0,244 ms depois em Node 26.13.0. Microbenchmark com 30 aquecimentos e sete lotes de 50 operações por versão, com igualdade das saídas aferida. A medição exclui React, rede e banco.
+
 ## Retomada no Windows
 
 - Node.js 26.13.0 e npm 12.2.2. Instalação, dois testes unitários e build concluídos.

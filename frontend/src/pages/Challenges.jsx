@@ -1,10 +1,13 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { CalendarDays, LayoutGrid, MessageCircle } from 'lucide-react';
 import { api } from '../api.js';
 import { Avatar, calendarDate, dateTime, Feedback, Field, useAction, useResource } from '../components.jsx';
 
-function Replies({ challenge, canReply, onReply }) {
+function Replies({ challenge, canReply, onCount }) {
   const resource = useResource(`/challenges/${challenge.id}/replies`);
+  useEffect(() => {
+    if (resource.data) onCount(resource.data.length);
+  }, [resource.data, onCount]);
   const action = useAction();
   const [parent, setParent] = useState(null);
   const byParent = new Map();
@@ -38,7 +41,6 @@ function Replies({ challenge, canReply, onReply }) {
         setParent(null);
         form.reset();
         resource.refresh();
-        onReply();
       });
     }}>
       {parent && <div className="section-heading"><span>Em resposta a {parent.author_name}</span><button type="button" className="text-button" onClick={() => setParent(null)}>Cancelar réplica</button></div>}
@@ -51,7 +53,7 @@ function Replies({ challenge, canReply, onReply }) {
 
 function Challenge({ item, user, afterClose }) {
   const [expanded, setExpanded] = useState(false);
-  const [added, setAdded] = useState(0);
+  const [replyCount, setReplyCount] = useState(null);
   const action = useAction();
   const canReply = item.status === 'aberto' && !item.expired;
   return <article className="card challenge">
@@ -62,13 +64,13 @@ function Challenge({ item, user, afterClose }) {
     <p className="challenge-date"><CalendarDays size={16} /> Prazo até {calendarDate(item.deadline)}</p>
     <Feedback error={action.error} />
     <div className="actions">
-      <button className="secondary" aria-expanded={expanded} onClick={() => setExpanded(value => !value)}><MessageCircle size={16} /> {expanded ? 'Ocultar respostas' : `Respostas (${item.reply_count + added})`}</button>
+      <button className="secondary" aria-expanded={expanded} onClick={() => setExpanded(value => !value)}><MessageCircle size={16} /> {expanded ? 'Ocultar respostas' : `Respostas (${replyCount ?? item.reply_count})`}</button>
       {item.author_id === user.id && item.status === 'aberto' && <button className="secondary" disabled={action.busy} onClick={() => action.run(async () => {
         await api(`/challenges/${item.id}/close`, { method: 'PATCH' });
         afterClose(item.id);
       })}>Encerrar desafio</button>}
     </div>
-    {expanded && <Replies challenge={item} canReply={canReply} onReply={() => setAdded(count => count + 1)} />}
+    {expanded && <Replies challenge={item} canReply={canReply} onCount={setReplyCount} />}
   </article>;
 }
 

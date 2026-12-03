@@ -7,7 +7,9 @@ export class AppError extends Error {
   }
 }
 
-export const id = z.coerce.number().int().positive().max(2147483647);
+const numericId = z.number().int().positive().max(2147483647);
+const decimalId = z.string().regex(/^\d+$/).transform(Number).pipe(numericId);
+export const id = z.union([numericId, decimalId]);
 export const text = (max, min = 1) => z.string().trim().min(min).max(max);
 export const databaseMessage = 'Não foi possível conectar ao banco de dados. Verifique se o PostgreSQL está iniciado.';
 

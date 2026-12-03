@@ -22,6 +22,8 @@ Erros HTTP usam `{ "error": "Mensagem legível." }`. Códigos usados incluem 400
 
 Cadastro e login retornam 429 quando a origem ou a conta excede o limite de tentativas ou a capacidade de autenticação da instância está ocupada. A janela de tentativas é de um minuto. O limite de origem usa o endereço observado pelo Express. Em instalações com proxy, vários dispositivos podem compartilhar esse limite.
 
+IDs aceitam inteiros positivos até 2147483647. Entradas textuais usam dígitos decimais.
+
 ## Sugestões e perfis
 
 | Método e caminho | Entrada e retorno |

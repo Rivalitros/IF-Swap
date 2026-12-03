@@ -5,7 +5,7 @@ import { publicFields, skillsFor } from './users.js';
 const reputationSql = `SELECT round(avg(rating), 1)::float AS reputation, count(*)::int AS review_count
   FROM reviews WHERE recipient_id = u.id`;
 
-export async function suggestions(db, userId, search = '', target = null) {
+export async function suggestions(db, userId, search = '') {
   const { rows } = await db.query(`WITH compatible_skills AS (
     SELECT other.user_id, own.kind, array_agg(s.name ORDER BY s.name) AS names
     FROM user_skills own JOIN user_skills other ON other.skill_id=own.skill_id AND other.kind<>own.kind
@@ -24,14 +24,13 @@ export async function suggestions(db, userId, search = '', target = null) {
       WHERE us.user_id=u.id AND us.kind='learn' ORDER BY us.slot) AS learn
   ) skills
   WHERE u.is_public AND u.onboarding_step=4 AND (l.user_id IS NOT NULL OR t.user_id IS NOT NULL)
-    AND ($3::integer IS NULL OR u.id=$3)
     AND ($2 = '' OR strpos(lower(u.name || ' ' || u.department),lower($2))>0
       OR EXISTS (SELECT 1 FROM user_skills us JOIN skills s ON s.id=us.skill_id
         WHERE us.user_id=u.id AND strpos(lower(s.name),lower($2))>0))
   ORDER BY (l.user_id IS NOT NULL AND t.user_id IS NOT NULL) DESC,
     COALESCE(cardinality(l.names),0) + COALESCE(cardinality(t.names),0) DESC,
     r.reputation DESC NULLS LAST, u.name, u.id
-  LIMIT 100`, [userId, search, target]);
+  LIMIT 100`, [userId, search]);
   return rows.map(row => ({ ...row, reciprocal: Boolean(row.can_learn.length && row.can_teach.length) }));
 }
 
@@ -56,7 +55,13 @@ export async function ensureMatch(db, user, other) {
   return transaction(db, async client => {
     const current = await first(client, 'SELECT * FROM matches WHERE user_low=$1 AND user_high=$2', pair);
     if (current) return current;
-    if (!(await suggestions(client, user, '', other)).length) throw new AppError(404, 'Sugestão compatível indisponível.');
+    const { compatible } = await first(client, `SELECT EXISTS (
+      SELECT 1 FROM users u
+      JOIN user_skills other ON other.user_id=u.id
+      JOIN user_skills own ON own.skill_id=other.skill_id AND own.kind<>other.kind
+      WHERE own.user_id=$1 AND u.id=$2 AND u.is_public AND u.onboarding_step=4
+    ) AS compatible`, [user, other]);
+    if (!compatible) throw new AppError(404, 'Sugestão compatível indisponível.');
     return first(client, `INSERT INTO matches (user_low,user_high) VALUES ($1,$2)
       ON CONFLICT (user_low,user_high) DO UPDATE SET user_low=EXCLUDED.user_low RETURNING *`, pair);
   });

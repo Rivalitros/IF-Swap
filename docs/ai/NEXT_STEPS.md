@@ -1,5 +1,9 @@
 # Próximos passos
 
+- [x] Simplificar a elegibilidade de match, corrigir contagem do mural e limitar formatos de IDs.
+- [ ] Medir consultas com volume representativo antes de considerar novos índices.
+- [ ] Aprovar política de fotos e HTTPS antes de alterar autorização ou transporte.
+
 - [x] Descartar conexão após falha de rollback e preservar foto com commit incerto.
 - [ ] Validar interrupção real durante COMMIT e definir reconciliação operacional de arquivos sinalizados.
 

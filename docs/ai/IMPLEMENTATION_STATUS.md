@@ -1,5 +1,7 @@
 # Estado da implementação
 
+Validação de IDs preserva números e texto decimal. A contagem no mural é derivada da resposta carregada.
+
 Transações · TESTADO para rollback malsucedido por simulação e upload normal na integração. Queda real durante COMMIT pendente.
 
 Autenticação · TESTADO. Limites por IP e conta, expiração, capacidade de memória e liberação após falha.

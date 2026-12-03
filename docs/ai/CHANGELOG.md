@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-03
+
+- Simplificados a consulta de elegibilidade, o contador de respostas e a validação de IDs.
+
 - Tratadas falhas de rollback e preservadas fotos cujo commit possa ter sido confirmado.
 
 - Incluídos limites de autenticação por origem, conta e concorrência.
@@ -9,8 +13,6 @@
 - Recuperado o intervalo do chat após reconexão, preservando o cursor de navegação manual.
 
 - Reduzido o trabalho na autorização da agenda e na atualização de recibos. Reutilizado o formatador de datas.
-
-## 2026-12-03
 
 - Consolidado `ws` em 8.23.0. Audit online sem alertas e sete integrações aprovadas.
 
