@@ -1,5 +1,7 @@
 # Handoff
 
+Rollback malsucedido descarta a conexão. Em dúvida sobre o commit da foto, confirme a referência em `users.photo` antes de remover arquivos. Quatorze testes aprovados.
+
 Cadastro e login limitam tentativas e derivações concorrentes por instância. Treze testes aprovados.
 
 Agenda e conversas revalidam seus recursos por eventos próprios. Onze testes e build aprovados.

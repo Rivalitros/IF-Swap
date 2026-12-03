@@ -9,16 +9,22 @@ export function createPool(options = {}) {
 
 export async function transaction(pool, run) {
   const client = await pool.connect();
+  let rollbackError;
   try {
     await client.query('BEGIN');
     const result = await run(client);
     await client.query('COMMIT');
     return result;
   } catch (error) {
-    await client.query('ROLLBACK').catch(() => {});
+    try {
+      await client.query('ROLLBACK');
+    } catch (failure) {
+      rollbackError = failure;
+      console.error('Rollback PostgreSQL falhou:', failure.code || failure.name);
+    }
     throw error;
   } finally {
-    client.release();
+    client.release(rollbackError);
   }
 }
 

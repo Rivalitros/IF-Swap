@@ -1,5 +1,7 @@
 # Estado da implementação
 
+Transações · TESTADO para rollback malsucedido por simulação e upload normal na integração. Queda real durante COMMIT pendente.
+
 Autenticação · TESTADO. Limites por IP e conta, expiração, capacidade de memória e liberação após falha.
 
 Invalidação em tempo real usa contadores independentes e revalida ambos na reconexão.

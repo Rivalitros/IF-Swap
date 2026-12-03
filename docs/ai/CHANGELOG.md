@@ -1,5 +1,7 @@
 # Changelog
 
+- Tratadas falhas de rollback e preservadas fotos cujo commit possa ter sido confirmado.
+
 - Incluídos limites de autenticação por origem, conta e concorrência.
 
 - Separadas as invalidações de agenda e conversas no provedor Socket.IO.

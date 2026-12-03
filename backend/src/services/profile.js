@@ -43,15 +43,22 @@ export async function savePhoto(db, userId, file) {
   await mkdir(uploads, { recursive: true });
   await writeFile(target, file.buffer, { flag: 'wx' });
   let previous;
+  let commitPossible = false;
   try {
     previous = await transaction(db, async client => {
       const user = await first(client, 'SELECT photo FROM users WHERE id=$1 FOR UPDATE', [userId]);
       await client.query('UPDATE users SET photo=$2 WHERE id=$1', [userId, filename]);
-      return user.photo;
+      const previousPhoto = user.photo;
+      commitPossible = true;
+      return previousPhoto;
     });
   } catch (error) {
-    if (error.code && /^[0-9A-Z]{5}$/.test(error.code) && !error.code.startsWith('08')) {
-      await unlink(target).catch(() => {});
+    if (commitPossible) {
+      console.warn('Foto preservada para reconciliar com PostgreSQL:', filename);
+    } else {
+      await unlink(target).catch(failure => {
+        console.warn('Falha ao remover foto sem referência:', filename, failure.code);
+      });
     }
     throw error;
   }

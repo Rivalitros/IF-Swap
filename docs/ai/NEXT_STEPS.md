@@ -1,5 +1,8 @@
 # Próximos passos
 
+- [x] Descartar conexão após falha de rollback e preservar foto com commit incerto.
+- [ ] Validar interrupção real durante COMMIT e definir reconciliação operacional de arquivos sinalizados.
+
 - [x] Limitar o custo da autenticação e documentar o retorno HTTP 429.
 
 - [x] Separar recargas de agenda e conversas por evento.
